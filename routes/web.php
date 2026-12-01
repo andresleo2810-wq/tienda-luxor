@@ -23,14 +23,10 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
-// Recuperación de contraseña
 Route::get('/password/olvidada', [PasswordResetController::class, 'formulario'])->name('password.request');
 Route::post('/password/email', [PasswordResetController::class, 'enviarEnlace'])->name('password.email');
 Route::get('/password/restablecer/{token}', [PasswordResetController::class, 'formularioReset'])->name('password.reset');
 Route::post('/password/restablecer', [PasswordResetController::class, 'restablecer'])->name('password.update');
-
-// ============================================
-// RUTAS PROTEGIDAS (Requieren Auth)
 // ============================================
 Route::middleware(['auth'])->group(function () {
     
