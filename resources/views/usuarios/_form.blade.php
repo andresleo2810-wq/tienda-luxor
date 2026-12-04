@@ -36,18 +36,32 @@
             @error('usuario_login') <p class="mt-1 text-xs text-luxor-danger">{{ $message }}</p> @enderror
         </div>
 
-        <div>
-            <label class="mb-2 block text-sm font-medium">
-                Contraseña {{ $usuario ? '(vacía = no cambiar)' : '*' }}
-            </label>
-            <div class="relative">
-                <i class="bi bi-lock absolute left-4 top-1/2 -translate-y-1/2 text-luxor-muted"></i>
-                <input type="password" name="password" {{ $usuario ? '' : 'required' }}
-                       class="w-full rounded-lg border border-luxor-border bg-luxor-surface2 py-3 pl-11 pr-4 text-sm outline-none focus:border-luxor-accent"
-                       placeholder="••••••••">
-            </div>
-            @error('password') <p class="mt-1 text-xs text-luxor-danger">{{ $message }}</p> @enderror
-        </div>
+        {{-- Contraseña --}}
+<div>
+    <label class="mb-2 block text-sm font-medium">
+        Contraseña {{ $usuario ? '(vacía = no cambiar)' : '*' }}
+    </label>
+    <div class="relative">
+        <i class="bi bi-lock absolute left-4 top-1/2 -translate-y-1/2 text-luxor-muted"></i>
+        <input type="password" name="password" id="password" {{ $usuario ? '' : 'required' }}
+               class="w-full rounded-lg border border-luxor-border bg-luxor-surface2 py-3 pl-11 pr-4 text-sm outline-none focus:border-luxor-accent"
+               placeholder="••••••••">
+    </div>
+    @error('password') <p class="mt-1 text-xs text-luxor-danger">{{ $message }}</p> @enderror
+</div>
+
+{{-- ✅ CAMPO DE CONFIRMACIÓN (ESTE FALTABA) --}}
+<div>
+    <label class="mb-2 block text-sm font-medium">
+        Confirmar contraseña {{ $usuario ? '(opcional)' : '*' }}
+    </label>
+    <div class="relative">
+        <i class="bi bi-lock-fill absolute left-4 top-1/2 -translate-y-1/2 text-luxor-muted"></i>
+        <input type="password" name="password_confirmation" id="password_confirmation" {{ $usuario ? '' : 'required' }}
+               class="w-full rounded-lg border border-luxor-border bg-luxor-surface2 py-3 pl-11 pr-4 text-sm outline-none focus:border-luxor-accent"
+               placeholder="Repite la contraseña">
+    </div>
+</div>
 
         <div>
             <label class="mb-2 block text-sm font-medium">Rol *</label>
@@ -87,3 +101,18 @@
         </button>
     </div>
 </form>
+@if($usuario)
+<script>
+    // En modo edición: si no se llena la contraseña, no se valida la confirmación
+    document.getElementById('password').addEventListener('input', function() {
+        const confirm = document.getElementById('password_confirmation');
+        if (this.value === '') {
+            confirm.removeAttribute('required');
+            this.removeAttribute('required');
+        } else {
+            confirm.setAttribute('required', 'required');
+            this.setAttribute('required', 'required');
+        }
+    });
+</script>
+@endif
