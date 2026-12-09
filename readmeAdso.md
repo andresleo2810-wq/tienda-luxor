@@ -1,0 +1,1 @@
+https://docs.google.com/document/d/1kqwp8FidTbqpqHJfR85W44l-p8YsOLGr/edit?usp=drivesdk&ouid=112324935979889755597&rtpof=true&sd=true
